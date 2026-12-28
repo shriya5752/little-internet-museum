@@ -1,4 +1,16 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Little Internet Museum
+
+A Windows 98-inspired collection of 15 real websites, with search, themed rooms, saved artifacts, draggable exhibit dialogs, and discovery trails.
+
+Live website: [The Little Internet Museum](https://the-little-internet-museum.jazzymyrrh4096.chatgpt.site).
+
+Short sharing link: [tinyurl.com/littlewebmuseum](https://tinyurl.com/littlewebmuseum).
+
+See [publishing details](docs/publishing.md) for the separate static deployment workflow. The original Stitch references remain unchanged. Saved items and notebook drafts are local to each visitor's browser.
+
+Built with Next.js App Router, React, TypeScript, and Tailwind CSS.
+
+Source repository: [shriya5752/little-internet-museum](https://github.com/shriya5752/little-internet-museum) (private). See [GitHub and Vercel setup](docs/vercel-deployment.md) for automatic deployment configuration. The existing live site remains available during migration.
 
 ## Getting Started
 
@@ -18,7 +30,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Museum fonts and website preview images are stored locally in `public/`.
 
 ## Learn More
 
@@ -29,8 +41,18 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Checks
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm test
+npm run lint
+npm run build
+```
+
+After generating and building the publishing copy, run `node --test tests/publication.test.mjs` to check its exported pages and assets.
+
+## Hosting
+
+The public site is hosted through Sites. Its registered project and deployment identifiers are recorded in [docs/publishing.md](docs/publishing.md).
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

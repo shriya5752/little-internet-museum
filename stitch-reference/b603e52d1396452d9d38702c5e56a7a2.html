@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<title>The Little Internet Museum — Playful Archival Vault</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&amp;family=VT323&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;family=Playfair+Display:ital,wght@0,600;1,400;1,600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #dfdde3;
+      border: 1px solid #ffffff;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c3c0cb;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-bottom: 2px solid #73707e;
+      border-right: 2px solid #73707e;
+    }
+
+    /* Retro 90s OS Bevel Utilities */
+    .win98-box {
+      background: #eae7ec;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #5a5766;
+      border-bottom: 2px solid #5a5766;
+      box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.15);
+    }
+    .win98-inset {
+      border-top: 2px solid #5a5766;
+      border-left: 2px solid #5a5766;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+      background: #ffffff;
+    }
+    .win98-btn {
+      background: #e4e1e8;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #4a4756;
+      border-bottom: 2px solid #4a4756;
+      box-shadow: 1px 1px 0px rgba(0,0,0,0.25);
+    }
+    .win98-btn:active, .win98-btn-pressed {
+      border-top: 2px solid #4a4756;
+      border-left: 2px solid #4a4756;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+      background: #dad6e0;
+      transform: translate(1px, 1px);
+    }
+    .scanlines {
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.12) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+      background-size: 100% 3px, 4px 100%;
+      pointer-events: none;
+    }
+    .font-pixel {
+      font-family: 'VT323', monospace;
+    }
+    .font-tech {
+      font-family: 'Chakra Petch', sans-serif;
+    }
+    .font-mono-retro {
+      font-family: 'Space Mono', monospace;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: inline-flex;
+      white-space: nowrap;
+      animation: marqueeScroll 22s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#f3f0f5",
+            "surface-dim": "#e4e1e8",
+            "surface-container": "#ebe8ef",
+            "surface-container-low": "#faf8fb",
+            "surface-container-high": "#dedae3",
+            "surface-container-highest": "#d2ced9",
+            "primary": "#0024d6",
+            "primary-container": "#1a42ff",
+            "on-primary": "#ffffff",
+            "on-surface": "#16151a",
+            "on-surface-variant": "#494754",
+            "outline": "#7b7787",
+            "outline-variant": "#b9b5c4",
+            "cyber-yellow": "#ffea00",
+            "cyber-green": "#00e872",
+            "cyber-pink": "#ff2a85",
+            "win-title-blue": "#000080",
+            "win-title-cyan": "#1084d0"
+          },
+          fontFamily: {
+            "display-lg": ["Playfair Display", "serif"],
+            "headline-sm": ["Playfair Display", "serif"],
+            "headline-md": ["Playfair Display", "serif"],
+            "headline-lg": ["Playfair Display", "serif"],
+            "body-md": ["DM Sans", "sans-serif"],
+            "body-lg": ["DM Sans", "sans-serif"],
+            "body-sm": ["DM Sans", "sans-serif"],
+            "caption": ["DM Sans", "sans-serif"],
+            "label-md": ["Chakra Petch", "sans-serif"],
+            "label-sm": ["Space Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#ebe7ee] font-body-md text-on-surface antialiased selection:bg-primary selection:text-white min-h-screen flex flex-col bg-[radial-gradient(#cfc9d6_1.2px,transparent_1.2px)] [background-size:20px_20px]">
+<!-- Top System Desktop / Header Bar -->
+<header class="fixed top-0 w-full z-50 bg-[#e4e1e8] border-b-2 border-[#5a5766] shadow-[0_2px_0px_#ffffff_inset,0_3px_6px_rgba(0,0,0,0.12)]">
+<!-- Retro Topmost System Strip -->
+<div class="bg-[#000078] text-white px-3 py-1 text-xs font-mono-retro flex items-center justify-between tracking-wide border-b border-[#282740]">
+<div class="flex items-center gap-2">
+<span class="inline-block w-2.5 h-2.5 bg-cyber-green rounded-full animate-ping"></span>
+<span class="font-bold tracking-wider text-[11px] font-pixel text-base leading-none">OS/LIM-VER.3.11 // RUNNING IN HYPERMEDIA COMPATIBILITY MODE</span>
+</div>
+<div class="hidden sm:flex items-center gap-3 text-[11px]">
+<span class="bg-[#10109c] px-1.5 py-0.5 rounded border border-[#3b3bbd]">MEM: 640KB BASE OK</span>
+<span class="text-cyber-yellow">DIALUP: 56.6 KBPS</span>
+</div>
+</div>
+<!-- Main Navigation Chrome -->
+<div class="h-16 w-full px-margin md:px-8 flex items-center justify-between gap-4">
+<div class="flex items-center gap-3 shrink-0">
+<div class="w-9 h-9 win98-box flex items-center justify-center p-1 bg-white cursor-pointer hover:rotate-6 transition-transform">
+<img alt="The Little Internet Museum Emblem" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCoM3WzOWaJhDIt-dN4d9BPDDuudEJgJrkWUtxWTkGmBi2SGBRTwwkjvMy78ONBxUx0_bLlUmUTTG6ShIj18WepZgWcyVXa2jRqd2-ZFTV9fhIWgQLEVQkpSoEp7pPx95KeB4bI3_3TS1_6XjJXrxtwR2mwwkqNl9ylIn1UaImrFk6n4Zb6IQufoaG4PgbQE_hJvsQw4vSsU_92JqRogLDbCqDkJyLlUgJakxR5M99zbw"/>
+</div>
+<div class="flex flex-col justify-center">
+<a class="font-display-lg text-lg md:text-xl font-bold text-on-surface tracking-tight leading-none hover:text-primary transition-colors flex items-center gap-1.5" data-path="exhibitions" href="#">
+<span>The Little Internet Museum</span>
+<span class="text-[10px] px-1 py-0.2 bg-cyber-yellow text-black font-mono-retro font-bold border border-black/40 rotate-2">v2.0</span>
+</a>
+<div class="flex items-center gap-2 mt-1 text-on-surface-variant font-pixel text-sm tracking-wider">
+<span class="text-[#0024d6] font-bold">EST. 1993</span>
+<span class="opacity-50">✦</span>
+<span>RESTORED &amp; EMULATED TODAY</span>
+</div>
+</div>
+</div>
+<!-- Navigation tabs styled like retro dialog buttons -->
+<nav class="hidden xl:flex items-center gap-2 h-full py-2" data-active-classes="win98-btn-pressed text-primary font-bold">
+<a aria-current="page" class="win98-btn win98-btn-pressed px-3 py-1.5 text-xs font-tech tracking-wider uppercase text-primary font-bold flex items-center gap-1.5" data-path="exhibitions" href="#">
+<span class="material-symbols-outlined text-[15px]">folder_open</span>
+<span>Exhibitions</span>
+</a>
+<a class="win98-btn hover:bg-white px-3 py-1.5 text-xs font-tech tracking-wider uppercase text-on-surface transition-all flex items-center gap-1.5" data-path="archive-room" href="#">
+<span class="material-symbols-outlined text-[15px]">inventory_2</span>
+<span>Archive Room</span>
+</a>
+<a class="win98-btn hover:bg-white px-3 py-1.5 text-xs font-tech tracking-wider uppercase text-on-surface transition-all flex items-center gap-1.5" data-path="curators-notes" href="#">
+<span class="material-symbols-outlined text-[15px]">edit_note</span>
+<span>Curator's Notes</span>
+</a>
+<a class="win98-btn hover:bg-white px-3 py-1.5 text-xs font-tech tracking-wider uppercase text-on-surface transition-all flex items-center gap-1.5" data-path="submit-a-curiosity" href="#">
+<span class="material-symbols-outlined text-[15px]">drive_file_move</span>
+<span>Submit a Curiosity</span>
+</a>
+<a class="win98-btn hover:bg-white px-3 py-1.5 text-xs font-tech tracking-wider uppercase text-on-surface transition-all flex items-center gap-1.5" data-path="saved-artifacts" href="#">
+<span class="material-symbols-outlined text-[15px] text-amber-500">star</span>
+<span>Saved Artifacts</span>
+<span class="px-1.5 py-0.2 bg-[#000078] text-white font-mono-retro text-[10px] rounded-xs" id="navPinnedCounter">12</span>
+</a>
+</nav>
+<!-- System status indicator & avatar -->
+<div class="flex items-center gap-3 shrink-0">
+<div class="hidden md:flex items-center gap-2 px-2.5 py-1 win98-inset text-on-surface font-pixel text-base">
+<span class="w-2.5 h-2.5 bg-cyber-green rounded-full animate-pulse"></span>
+<span>NODE #04: ONLINE</span>
+</div>
+<button class="win98-btn p-1.5 flex items-center justify-center hover:bg-white active:win98-btn-pressed cursor-pointer" title="User Terminal Account">
+<div class="w-6 h-6 bg-gradient-to-tr from-primary to-purple-600 rounded flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[16px]">terminal</span>
+</div>
+</button>
+</div>
+</div>
+<!-- GeoCities Marquee News Ticker Ribbon -->
+<div class="w-full bg-[#ffea00] border-t border-b border-black/30 overflow-hidden py-0.5 text-black font-mono-retro text-[11px] font-bold flex items-center">
+<div class="px-3 shrink-0 bg-black text-white font-pixel text-sm uppercase tracking-widest flex items-center gap-1">
+<span>⚠ TICKER</span>
+</div>
+<div class="relative overflow-hidden w-full whitespace-nowrap flex">
+<div class="animate-marquee flex items-center gap-10">
+<span>WELCOME TO THE SURF SANCTUARY OF LOST NETWORKS</span>
+<span>✦</span>
+<span>NOW SERVING 28.8K &amp; HIGHER MODEMS</span>
+<span>✦</span>
+<span>CLICK ANY EXHIBIT WINDOW TO EXTRACT TELEMETRY &amp; AUDIO LOGS</span>
+<span>✦</span>
+<span>NETSCAPE GOLD 3.0 READY</span>
+<span>✦</span>
+<span>DO NOT POWER OFF WHILE CASSETTE IS SPINNING</span>
+<span>✦</span>
+<span>WELCOME TO THE SURF SANCTUARY OF LOST NETWORKS</span>
+<span>✦</span>
+<span>NOW SERVING 28.8K &amp; HIGHER MODEMS</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Body Content Area -->
+<main class="w-full pt-28 pb-12 flex-1">
+<div class="max-w-7xl mx-auto px-4 md:px-8 flex flex-col gap-8">
+<!-- Hero Window / Masthead Container -->
+<section class="win98-box p-1 rounded-sm mt-4">
+<!-- Windows 98 Style Gradient Title Bar -->
+<div class="bg-gradient-to-r from-win-title-blue via-win-title-cyan to-win-title-blue px-2.5 py-1.5 flex items-center justify-between text-white select-none">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[17px] text-cyber-yellow">public</span>
+<span class="font-tech text-xs tracking-wider uppercase font-bold drop-shadow-sm">
+              C:\MUSEUM\GALLERY_OF_DIGITAL_ODDITIES.EXE — [PERMANENT_COLLECTION]
+            </span>
+</div>
+<div class="flex items-center gap-1">
+<button class="win98-btn w-5 h-5 flex items-center justify-center text-black text-xs font-bold font-mono">_</button>
+<button class="win98-btn w-5 h-5 flex items-center justify-center text-black text-xs font-bold font-mono">□</button>
+<button class="win98-btn w-5 h-5 flex items-center justify-center text-black text-xs font-bold font-mono hover:bg-red-400">✕</button>
+</div>
+</div>
+<!-- Window Inner Canvas -->
+<div class="p-6 md:p-8 bg-[#f8f6fa] border border-[#beb9c7] flex flex-col gap-6">
+<!-- Top Archival Path Breadcrumb -->
+<div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-dashed border-[#cfcad8] text-xs font-mono-retro">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="px-2 py-0.5 bg-[#e4e1e8] border border-[#a8a3b5] font-bold text-primary">ROOM NO. 01</span>
+<span>&gt; EAST_CORRIDOR</span>
+<span>&gt; PROTOCOL_CEMETERY</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-pixel text-base text-[#000078]">INDEX: #LIM-2024.08-REMIX</span>
+<span class="px-2 py-0.5 bg-cyber-pink text-white font-tech text-[10px] font-bold uppercase rounded-xs">
+                BIT-ROT MONITOR: ACTIVE
+              </span>
+</div>
+</div>
+<!-- Hero Headline Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-8 flex flex-col gap-4">
+<div class="inline-flex items-center gap-2 self-start px-2 py-1 bg-cyber-yellow border border-black/40 text-black font-tech text-xs font-bold uppercase tracking-wider shadow-[2px_2px_0px_rgba(0,0,0,0.8)]">
+<span class="material-symbols-outlined text-[16px] animate-bounce">rocket_launch</span>
+<span>The Web We Left Behind</span>
+</div>
+<h1 class="font-display-lg text-4xl sm:text-5xl md:text-6xl text-on-surface tracking-tight leading-[1.05]">
+                A museum of things worth getting <span class="italic text-primary font-normal underline decoration-wavy decoration-cyber-pink underline-offset-4">lost</span> in.
+              </h1>
+<p class="font-body-lg text-base md:text-lg text-on-surface-variant max-w-2xl leading-relaxed">
+                Strange discoveries, forgotten hypermedia monuments, obsolete protocol relics, and serendipitous digital vernacular excavated from interesting corners of the early web.
+              </p>
+</div>
+<!-- Floppy Diskette / Vault Status Widget -->
+<div class="lg:col-span-4 win98-box p-3 bg-[#e8e4ed] flex flex-col gap-3">
+<div class="bg-[#000080] text-white px-2 py-1 text-xs font-tech font-bold uppercase flex items-center justify-between">
+<span>Vault Telemetry</span>
+<span class="text-cyber-green font-mono text-[10px]">● LIVE</span>
+</div>
+<div class="win98-inset p-3 bg-white flex flex-col gap-2">
+<div class="flex items-baseline justify-between border-b border-black/10 pb-1">
+<span class="font-pixel text-4xl text-primary font-bold">2,418</span>
+<span class="font-mono-retro text-[10px] text-gray-500 uppercase">Specimens</span>
+</div>
+<p class="font-tech text-xs text-on-surface font-semibold">
+                  Dead links, hypertexts &amp; nodes indexed in emulator memory.
+                </p>
+<div class="w-full bg-gray-200 h-2.5 border border-black/30 overflow-hidden relative">
+<div class="h-full bg-gradient-to-r from-primary via-cyber-pink to-cyber-yellow w-[78%]"></div>
+</div>
+<div class="flex justify-between text-[10px] font-mono-retro text-gray-500">
+<span>DISC USAGE: 78%</span>
+<span>SECTOR: 1.44MB</span>
+</div>
+</div>
+<div class="text-[11px] font-mono-retro text-on-surface-variant text-center bg-[#dedae3] py-1 border border-[#b2adb9]">
+                Charter: Liminal Heritage UTC 08:00
+              </div>
+</div>
+</div>
+<!-- Interactive Filter Ribbon Toolbar -->
+<div class="win98-inset p-2 bg-[#eae7ec] flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex flex-wrap items-center gap-2" id="categoryFilterContainer">
+<span class="text-xs font-tech font-bold uppercase tracking-wider text-on-surface-variant px-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">filter_alt</span> Filter By:
+              </span>
+<button class="filter-btn win98-btn win98-btn-pressed px-3.5 py-1 text-xs font-tech uppercase tracking-wider font-bold text-primary flex items-center gap-1.5 transition-all" data-filter="all">
+<span>All Specimens</span>
+<span class="font-mono-retro text-[10px] bg-primary text-white px-1.5 py-0.2 rounded-xs">6</span>
+</button>
+<button class="filter-btn win98-btn px-3.5 py-1 text-xs font-tech uppercase tracking-wider font-bold text-on-surface hover:text-primary flex items-center gap-1.5 transition-all" data-filter="internet">
+<span>Internet</span>
+<span class="font-mono-retro text-[10px] bg-gray-300 text-black px-1.5 py-0.2 rounded-xs">2</span>
+</button>
+<button class="filter-btn win98-btn px-3.5 py-1 text-xs font-tech uppercase tracking-wider font-bold text-on-surface hover:text-primary flex items-center gap-1.5 transition-all" data-filter="science">
+<span>Science</span>
+<span class="font-mono-retro text-[10px] bg-gray-300 text-black px-1.5 py-0.2 rounded-xs">1</span>
+</button>
+<button class="filter-btn win98-btn px-3.5 py-1 text-xs font-tech uppercase tracking-wider font-bold text-on-surface hover:text-primary flex items-center gap-1.5 transition-all" data-filter="design">
+<span>Design</span>
+<span class="font-mono-retro text-[10px] bg-gray-300 text-black px-1.5 py-0.2 rounded-xs">2</span>
+</button>
+<button class="filter-btn win98-btn px-3.5 py-1 text-xs font-tech uppercase tracking-wider font-bold text-on-surface hover:text-primary flex items-center gap-1.5 transition-all" data-filter="culture">
+<span>Culture</span>
+<span class="font-mono-retro text-[10px] bg-gray-300 text-black px-1.5 py-0.2 rounded-xs">1</span>
+</button>
+</div>
+<!-- Personal Dossier Counter Pin Widget -->
+<div class="flex items-center gap-2 px-3 py-1 bg-white border border-[#beb9c7] shadow-inner text-xs font-mono-retro">
+<span class="material-symbols-outlined text-[16px] text-amber-500 fill-current">star</span>
+<span class="font-tech font-bold text-on-surface uppercase">Pinned Artifacts:</span>
+<span class="font-pixel text-lg text-primary font-bold px-1.5 bg-yellow-100 border border-yellow-300" id="pinnedArtifactsCounter">12</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Specimen Gallery Exhibition Grid -->
+<section class="w-full">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 items-start" id="specimenGallery">
+<!-- SPECIMEN 01: The Million Dollar Homepage -->
+<article class="specimen-card lg:col-span-7 win98-box p-1 group cursor-pointer transition-transform duration-200 hover:-translate-y-1 hover:shadow-lg" data-category="internet" data-specimen-id="spec-01">
+<!-- Retro Title Bar -->
+<div class="bg-gradient-to-r from-win-title-blue to-[#2a45a6] px-2 py-1 flex items-center justify-between text-white text-xs select-none">
+<div class="flex items-center gap-2 truncate">
+<span class="px-1 bg-cyber-yellow text-black font-mono-retro font-bold text-[10px]">ARC-094</span>
+<span class="font-tech tracking-wider uppercase font-semibold text-[11px] truncate">SPECIMEN // INTERNET — PIXEL_GRID.EXE</span>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button class="bookmark-btn win98-btn w-5 h-5 flex items-center justify-center text-amber-600 hover:bg-yellow-100" data-id="spec-01" onclick="event.stopPropagation(); toggleBookmark(this)" title="Pin to Dossier">
+<span class="material-symbols-outlined text-[14px]">star_border</span>
+</button>
+<div class="w-4 h-4 bg-[#d0cdd6] border border-white text-black text-[9px] font-bold flex items-center justify-center">✕</div>
+</div>
+</div>
+<!-- Content Area -->
+<div class="p-3 bg-[#f5f3f7] flex flex-col gap-3">
+<!-- Visual Framing with scanline effect -->
+<div class="relative w-full aspect-[16/10] overflow-hidden win98-inset bg-black group-hover:border-primary transition-colors">
+<img alt="CRT Terminal running early WWW at CERN museum display" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHgp-AlZ51lqDU5KXU7Tlo_ZjA7Qb7UH4XaE2OoiwrT2CG-VCvVPNtyLvxNA5lJik-OrLYW_A2ND-5aQpjwL1vw2uHQURlkv81FoRFK6Z5V4CsbxMmcsM4gypUyMzR0whoK04x1LPKbLX6naZjxlvGTIoOfBnaE1bCAYHS1HLi-GNrY33d2p6QcN32U7reg-FQ9EdxRWglzCaAiolYLSujF_hG1-3kO0CRHLXcg9I6"/>
+<div class="scanlines absolute inset-0"></div>
+<!-- Status tag overlay -->
+<div class="absolute bottom-2 left-2 px-2 py-0.5 bg-black/85 text-cyber-yellow font-pixel text-sm border border-cyber-yellow/40 flex items-center gap-1.5 shadow">
+<span class="w-2 h-2 rounded-full bg-cyber-green animate-ping"></span>
+<span>HTTP 200 // 22% BIT-ROT DETECTED</span>
+</div>
+</div>
+<!-- Metadata & Descriptions -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2 text-on-surface-variant font-mono-retro text-[11px]">
+<span class="text-primary font-bold">EST. AUG 2005</span>
+<span>•</span>
+<span>ALEX TEW ARCHIVE</span>
+</div>
+<h2 class="font-display-lg text-xl md:text-2xl font-bold text-on-surface group-hover:text-primary transition-colors leading-snug">
+                  The Million Dollar Homepage &amp; The Grid of Forgotten Pixels
+                </h2>
+<p class="font-body-md text-sm text-on-surface-variant leading-relaxed line-clamp-3">
+                  In 2005, a 21-year-old student sold 1,000,000 pixels as raw advertising grid at $1 per pixel. Today, over 22% of outbound hyperlinks point to DNS graveyards, 404 tombstones, and expired domain squatters.
+                </p>
+</div>
+<!-- Retro Status Footer Bar -->
+<div class="pt-2 border-t border-[#d8d4e0] flex items-center justify-between font-mono-retro text-xs text-on-surface-variant">
+<span class="bg-[#e4e1e8] px-2 py-0.5 border border-[#bcbcc7] text-[10px]">DIM: 1000 × 1000 px</span>
+<span class="text-primary font-tech font-bold text-xs uppercase flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  Examine Artifact <span class="font-pixel text-base">▶▶</span>
+</span>
+</div>
+</div>
+</article>
+<!-- SPECIMEN 02: Undersea Cable Cartography -->
+<article class="specimen-card lg:col-span-5 win98-box p-1 group cursor-pointer transition-transform duration-200 hover:-translate-y-1 hover:shadow-lg" data-category="science" data-specimen-id="spec-02">
+<div class="bg-gradient-to-r from-win-title-blue to-[#2a45a6] px-2 py-1 flex items-center justify-between text-white text-xs select-none">
+<div class="flex items-center gap-2 truncate">
+<span class="px-1 bg-cyber-green text-black font-mono-retro font-bold text-[10px]">PHY-118</span>
+<span class="font-tech tracking-wider uppercase font-semibold text-[11px] truncate">SPECIMEN // SCIENCE — SUBSEA.SYS</span>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button class="bookmark-btn win98-btn w-5 h-5 flex items-center justify-center text-amber-600 hover:bg-yellow-100" data-id="spec-02" onclick="event.stopPropagation(); toggleBookmark(this)" title="Pin to Dossier">
+<span class="material-symbols-outlined text-[14px]">star_border</span>
+</button>
+<div class="w-4 h-4 bg-[#d0cdd6] border border-white text-black text-[9px] font-bold flex items-center justify-center">✕</div>
+</div>
+</div>
+<div class="p-3 bg-[#f5f3f7] flex flex-col gap-3">
+<div class="relative w-full aspect-[4/3] overflow-hidden win98-inset bg-black">
+<img alt="Submarine fiber optic conduits running across abyssal seafloor" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7zqajLwwQXWuscXRN4hIvB1WHtoKvpIZhi-q34K4VGKQA9Y8vMQHogs-KPPeylBfUlvw6WwX7emjMOBMb1lIUBEJrSXSNbXUv0R1CC-cqRuo9BgTCKy7bR4KofbIppxC9sg3hHt5NjUp_teDT_rCibq4AYh_O1JV39oO_SW-8hDyVilyw5v-5296wsHxi-wOIav3an962-Il80JuIqkqMp9hFhg3xXxJtOkKAqHgO"/>
+<div class="scanlines absolute inset-0"></div>
+<div class="absolute top-2 right-2 px-2 py-0.5 bg-black/85 text-cyber-green font-pixel text-sm border border-cyber-green/40 shadow">
+                  DEPTH: -4,820m
+                </div>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2 text-on-surface-variant font-mono-retro text-[11px]">
+<span class="text-primary font-bold">1858 – PRESENT</span>
+<span>•</span>
+<span>SUBSEA REPOSITORY</span>
+</div>
+<h2 class="font-display-lg text-xl md:text-2xl font-bold text-on-surface group-hover:text-primary transition-colors leading-snug">
+                  The Undersea Cable Cartography of the Atlantic Abyss
+                </h2>
+<p class="font-body-md text-sm text-on-surface-variant leading-relaxed line-clamp-3">
+                  Fragile glass tubes encased in petroleum jelly and galvanized steel wire traversing benthic trenches. Carrying over 99% of civilization's intercontinental telepathy.
+                </p>
+</div>
+<div class="pt-2 border-t border-[#d8d4e0] flex items-center justify-between font-mono-retro text-xs text-on-surface-variant">
+<span class="bg-[#e4e1e8] px-2 py-0.5 border border-[#bcbcc7] text-[10px]">1.4M KM FIBER</span>
+<span class="text-primary font-tech font-bold text-xs uppercase flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  Examine Artifact <span class="font-pixel text-base">▶▶</span>
+</span>
+</div>
+</div>
+</article>
+<!-- SPECIMEN 03: Celestial Maps of Cyberspace -->
+<article class="specimen-card lg:col-span-5 win98-box p-1 group cursor-pointer transition-transform duration-200 hover:-translate-y-1 hover:shadow-lg" data-category="culture" data-specimen-id="spec-03">
+<div class="bg-gradient-to-r from-win-title-blue to-[#2a45a6] px-2 py-1 flex items-center justify-between text-white text-xs select-none">
+<div class="flex items-center gap-2 truncate">
+<span class="px-1 bg-cyber-pink text-white font-mono-retro font-bold text-[10px]">MAP-003</span>
+<span class="font-tech tracking-wider uppercase font-semibold text-[11px] truncate">SPECIMEN // CULTURE — COSMOS_NET.BMP</span>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button class="bookmark-btn win98-btn w-5 h-5 flex items-center justify-center text-amber-600 hover:bg-yellow-100" data-id="spec-03" onclick="event.stopPropagation(); toggleBookmark(this)" title="Pin to Dossier">
+<span class="material-symbols-outlined text-[14px]">star_border</span>
+</button>
+<div class="w-4 h-4 bg-[#d0cdd6] border border-white text-black text-[9px] font-bold flex items-center justify-center">✕</div>
+</div>
+</div>
+<div class="p-3 bg-[#f5f3f7] flex flex-col gap-3">
+<div class="relative w-full aspect-[4/3] overflow-hidden win98-inset bg-[#0b1021]">
+<img alt="Vintage cyan and parchment star-chart of cyberspace networks and protocols" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5sXSajkr8umlBPPE-I515HQyl--4dVLrsLq1xP5NCyE750nNCeSZOGUbKQZ8zgGk20froZGvyYRZx3T1NrSN62EHJ38OY9cMG06THiG7ASWSkcuO1XANb-rp_N-jgDgP5P9jk3W6Uj0wAFmMazqTAuAsaBIQa6CTQE2ACyzV4cGC8dOuOIXUMt7buywfEuEJVSbi7FseASs164kOj2IukZPeit66kEmDpmmzLu3Vx"/>
+<div class="scanlines absolute inset-0"></div>
+<div class="absolute bottom-2 left-2 px-2 py-0.5 bg-black/85 text-cyan-300 font-pixel text-sm border border-cyan-400/40 flex items-center gap-1 shadow">
+<span class="material-symbols-outlined text-[12px]">explore</span>
+<span>AETHERIAL PROJECTION</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2 text-on-surface-variant font-mono-retro text-[11px]">
+<span class="text-primary font-bold">1998 – 2003</span>
+<span>•</span>
+<span>USENET ASTRONOMY</span>
+</div>
+<h2 class="font-display-lg text-xl md:text-2xl font-bold text-on-surface group-hover:text-primary transition-colors leading-snug">
+                  Celestial Maps of Cyberspace: Orion's Grid
+                </h2>
+<p class="font-body-md text-sm text-on-surface-variant leading-relaxed line-clamp-3">
+                  Early cyber-cartographers projected packet latency charts into 17th-century celestial spheres, rendering IRC routing hubs as star clusters and routing daemons as mythic beasts.
+                </p>
+</div>
+<div class="pt-2 border-t border-[#d8d4e0] flex items-center justify-between font-mono-retro text-xs text-on-surface-variant">
+<span class="bg-[#e4e1e8] px-2 py-0.5 border border-[#bcbcc7] text-[10px]">COSMOS-NET V4.1</span>
+<span class="text-primary font-tech font-bold text-xs uppercase flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  Examine Artifact <span class="font-pixel text-base">▶▶</span>
+</span>
+</div>
+</div>
+</article>
+<!-- SPECIMEN 04: The Geocities "Under Construction" GIF Sanctuary -->
+<article class="specimen-card lg:col-span-7 win98-box p-1 group cursor-pointer transition-transform duration-200 hover:-translate-y-1 hover:shadow-lg" data-category="design" data-specimen-id="spec-04">
+<div class="bg-gradient-to-r from-win-title-blue to-[#2a45a6] px-2 py-1 flex items-center justify-between text-white text-xs select-none">
+<div class="flex items-center gap-2 truncate">
+<span class="px-1 bg-cyber-yellow text-black font-mono-retro font-bold text-[10px]">GIF-256</span>
+<span class="font-tech tracking-wider uppercase font-semibold text-[11px] truncate">SPECIMEN // DESIGN — UNDER_CONSTRUCTION.GIF</span>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button class="bookmark-btn win98-btn w-5 h-5 flex items-center justify-center text-amber-600 hover:bg-yellow-100" data-id="spec-04" onclick="event.stopPropagation(); toggleBookmark(this)" title="Pin to Dossier">
+<span class="material-symbols-outlined text-[14px]">star_border</span>
+</button>
+<div class="w-4 h-4 bg-[#d0cdd6] border border-white text-black text-[9px] font-bold flex items-center justify-center">✕</div>
+</div>
+</div>
+<div class="p-3 bg-[#f5f3f7] flex flex-col gap-3">
+<!-- Visual Construction Arena -->
+<div class="relative w-full aspect-[16/9] overflow-hidden win98-inset bg-[#000000] p-4 flex flex-col items-center justify-center bg-[linear-gradient(45deg,#1f1a24_25%,transparent_25%),linear-gradient(-45deg,#1f1a24_25%,transparent_25%),linear-gradient(45deg,transparent_75%,#1f1a24_75%),linear-gradient(-45deg,transparent_75%,#1f1a24_75%)] [background-size:20px_20px] text-center">
+<div class="scanlines absolute inset-0"></div>
+<div class="flex items-center gap-3 mb-2 z-10">
+<div class="w-8 h-8 bg-amber-400 text-black border-2 border-black flex items-center justify-center animate-bounce">
+<span class="material-symbols-outlined text-[20px]">construction</span>
+</div>
+<div class="px-3 py-1 bg-amber-400 text-black font-pixel text-xl font-bold tracking-widest border-2 border-black shadow-[3px_3px_0px_#fff]">
+                    🚧 UNDER CONSTRUCTION 🚧
+                  </div>
+<div class="w-8 h-8 bg-amber-400 text-black border-2 border-black flex items-center justify-center animate-bounce">
+<span class="material-symbols-outlined text-[20px]">engineering</span>
+</div>
+</div>
+<div class="z-10 font-pixel text-cyber-yellow text-sm tracking-widest px-2 py-0.5 bg-black/80 border border-cyber-yellow/40">
+                  &lt;BLINK&gt;BEST VIEWED IN NETSCAPE NAVIGATOR 3.0 (800x600)&lt;/BLINK&gt;
+                </div>
+<div class="z-10 mt-2 flex items-center gap-2 font-mono-retro text-[10px] text-slate-300">
+<span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+<span>LOOP: 12 FRAMES // RES: 88×31 BUTTONS</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2 text-on-surface-variant font-mono-retro text-[11px]">
+<span class="text-primary font-bold">1994 – 1999</span>
+<span>•</span>
+<span>FOLK HYPERTEXT REPOSITORY</span>
+</div>
+<h2 class="font-display-lg text-xl md:text-2xl font-bold text-on-surface group-hover:text-primary transition-colors leading-snug">
+                  The GeoCities ‘Under Construction’ GIF Sanctuary
+                </h2>
+<p class="font-body-md text-sm text-on-surface-variant leading-relaxed line-clamp-3">
+                  An exhaustive taxonomy of the flashing digital barricades, spinning caution tapes, and perpetual optimism of an internet that was always unfinished, crafted painstakingly by amateurs with notepad and pixel grit.
+                </p>
+</div>
+<div class="pt-2 border-t border-[#d8d4e0] flex items-center justify-between font-mono-retro text-xs text-on-surface-variant">
+<span class="bg-[#e4e1e8] px-2 py-0.5 border border-[#bcbcc7] text-[10px]">7,420 GIF ASSETS RECOVERED</span>
+<span class="text-primary font-tech font-bold text-xs uppercase flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  Examine Artifact <span class="font-pixel text-base">▶▶</span>
+</span>
+</div>
+</div>
+</article>
+<!-- SPECIMEN 05: The Loneliest Webcam in Antarctica -->
+<article class="specimen-card lg:col-span-6 win98-box p-1 group cursor-pointer transition-transform duration-200 hover:-translate-y-1 hover:shadow-lg" data-category="internet" data-specimen-id="spec-05">
+<div class="bg-gradient-to-r from-win-title-blue to-[#2a45a6] px-2 py-1 flex items-center justify-between text-white text-xs select-none">
+<div class="flex items-center gap-2 truncate">
+<span class="px-1 bg-cyan-400 text-black font-mono-retro font-bold text-[10px]">CAM-009</span>
+<span class="font-tech tracking-wider uppercase font-semibold text-[11px] truncate">SPECIMEN // INTERNET — TROPOS9_FEED.CGI</span>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button class="bookmark-btn win98-btn w-5 h-5 flex items-center justify-center text-amber-600 hover:bg-yellow-100" data-id="spec-05" onclick="event.stopPropagation(); toggleBookmark(this)" title="Pin to Dossier">
+<span class="material-symbols-outlined text-[14px]">star_border</span>
+</button>
+<div class="w-4 h-4 bg-[#d0cdd6] border border-white text-black text-[9px] font-bold flex items-center justify-center">✕</div>
+</div>
+</div>
+<div class="p-3 bg-[#f5f3f7] flex flex-col gap-3">
+<!-- Antarctic Webcam CRT Screen -->
+<div class="relative w-full aspect-[16/9] overflow-hidden win98-inset bg-[#080d1a] p-4 flex flex-col justify-between text-slate-200 font-mono-retro">
+<div class="scanlines absolute inset-0"></div>
+<div class="z-10 flex items-center justify-between text-[11px]">
+<span class="flex items-center gap-1.5 text-cyber-green">
+<span class="w-2 h-2 rounded-full bg-cyber-green animate-pulse"></span>
+                    TROPOS-9 // QUEEN MAUD LAND
+                  </span>
+<span class="text-cyan-300 font-pixel text-sm">-72.0114° S, 02.5332° E</span>
+</div>
+<div class="z-10 text-center py-2 flex flex-col items-center">
+<span class="text-[10px] tracking-widest text-slate-400 uppercase">Station Thermal Sensor</span>
+<div class="font-pixel text-5xl text-white font-bold my-1 tracking-wider drop-shadow-[0_0_8px_#00ffff]">
+                    -58.4° C
+                  </div>
+<div class="text-[11px] font-pixel text-cyan-200 tracking-wider">
+                    WIND: 48 KTS • VISIBILITY: 120M • BLIZZARD
+                  </div>
+</div>
+<div class="z-10 flex items-center justify-between text-[10px] text-slate-400 border-t border-slate-700/60 pt-1">
+<span>INTERVAL: 1 FRAME / 40 MIN</span>
+<span class="text-cyber-green font-bold">14 ACTIVE OBSERVERS (IRC)</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2 text-on-surface-variant font-mono-retro text-[11px]">
+<span class="text-primary font-bold">FIRST PING: MARCH 1997</span>
+<span>•</span>
+<span>METEOROLOGICAL OBS</span>
+</div>
+<h2 class="font-display-lg text-xl md:text-2xl font-bold text-on-surface group-hover:text-primary transition-colors leading-snug">
+                  The Loneliest Webcam in Antarctica (Tropos-9)
+                </h2>
+<p class="font-body-md text-sm text-on-surface-variant leading-relaxed line-clamp-3">
+                  Broadcasting a grain-scratched 320×240 JPEG once every forty minutes over dial-up satellite into the void, continuously monitored by an informal cohort of 14 insomniac strangers worldwide.
+                </p>
+</div>
+<div class="pt-2 border-t border-[#d8d4e0] flex items-center justify-between font-mono-retro text-xs text-on-surface-variant">
+<span class="bg-[#e4e1e8] px-2 py-0.5 border border-[#bcbcc7] text-[10px]">UPTIME: 9,842 DAYS</span>
+<span class="text-primary font-tech font-bold text-xs uppercase flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  Examine Artifact <span class="font-pixel text-base">▶▶</span>
+</span>
+</div>
+</div>
+</article>
+<!-- SPECIMEN 06: Dial-up Audio Spectrograms -->
+<article class="specimen-card lg:col-span-6 win98-box p-1 group cursor-pointer transition-transform duration-200 hover:-translate-y-1 hover:shadow-lg" data-category="design" data-specimen-id="spec-06">
+<div class="bg-gradient-to-r from-win-title-blue to-[#2a45a6] px-2 py-1 flex items-center justify-between text-white text-xs select-none">
+<div class="flex items-center gap-2 truncate">
+<span class="px-1 bg-cyber-pink text-white font-mono-retro font-bold text-[10px]">SND-056</span>
+<span class="font-tech tracking-wider uppercase font-semibold text-[11px] truncate">SPECIMEN // DESIGN — MODEM_56K.WAV</span>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button class="bookmark-btn win98-btn w-5 h-5 flex items-center justify-center text-amber-600 hover:bg-yellow-100" data-id="spec-06" onclick="event.stopPropagation(); toggleBookmark(this)" title="Pin to Dossier">
+<span class="material-symbols-outlined text-[14px]">star_border</span>
+</button>
+<div class="w-4 h-4 bg-[#d0cdd6] border border-white text-black text-[9px] font-bold flex items-center justify-center">✕</div>
+</div>
+</div>
+<div class="p-3 bg-[#f5f3f7] flex flex-col gap-3">
+<!-- Audio Spectrogram Visualizer -->
+<div class="relative w-full aspect-[16/9] overflow-hidden win98-inset bg-[#12101e] p-3 flex flex-col justify-between">
+<div class="scanlines absolute inset-0"></div>
+<div class="z-10 flex items-center justify-between font-mono-retro text-[10px] text-cyan-300">
+<span>V.90 / 56,000 BPS HANDSHAKE</span>
+<span class="text-cyber-pink">CARRIER: 1,800 HZ</span>
+</div>
+<!-- Equalizer Frequency Bars -->
+<div class="z-10 flex items-end justify-between h-24 gap-1 py-1">
+<div class="w-full bg-cyan-400 h-[35%] border-t border-white"></div>
+<div class="w-full bg-cyan-400 h-[65%] border-t border-white"></div>
+<div class="w-full bg-cyber-pink h-[90%] border-t border-white"></div>
+<div class="w-full bg-cyber-yellow h-[100%] border-t border-white"></div>
+<div class="w-full bg-cyber-yellow h-[80%] border-t border-white"></div>
+<div class="w-full bg-cyan-400 h-[45%] border-t border-white"></div>
+<div class="w-full bg-cyan-400 h-[70%] border-t border-white"></div>
+<div class="w-full bg-cyber-pink h-[95%] border-t border-white"></div>
+<div class="w-full bg-cyber-pink h-[85%] border-t border-white"></div>
+<div class="w-full bg-cyber-yellow h-[60%] border-t border-white"></div>
+<div class="w-full bg-cyan-400 h-[30%] border-t border-white"></div>
+<div class="w-full bg-cyber-pink h-[85%] border-t border-white"></div>
+<div class="w-full bg-cyber-yellow h-[92%] border-t border-white"></div>
+<div class="w-full bg-cyan-400 h-[50%] border-t border-white"></div>
+<div class="w-full bg-cyan-400 h-[25%] border-t border-white"></div>
+</div>
+<div class="z-10 flex items-center justify-between font-mono-retro text-[9px] text-slate-400 border-t border-slate-700 pt-1">
+<span>0.00s (DIALTONE)</span>
+<span>7.24s (PHASE 2)</span>
+<span>14.80s (SCRAMBLED)</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2 text-on-surface-variant font-mono-retro text-[11px]">
+<span class="text-primary font-bold">ACOUSTIC ARTIFACT</span>
+<span>•</span>
+<span>COPPER TELEPHONY</span>
+</div>
+<h2 class="font-display-lg text-xl md:text-2xl font-bold text-on-surface group-hover:text-primary transition-colors leading-snug">
+                  Dial-Up Audio Spectrograms as Micro-Architecture
+                </h2>
+<p class="font-body-md text-sm text-on-surface-variant leading-relaxed line-clamp-3">
+                  Translating the unearthly 56k modem screech into graphic architectural elevations. How telephone exchange tones, echo cancellations, and quadrature amplitude modulations constructed the audible portal to the web.
+                </p>
+</div>
+<div class="pt-2 border-t border-[#d8d4e0] flex items-center justify-between font-mono-retro text-xs text-on-surface-variant">
+<span class="bg-[#e4e1e8] px-2 py-0.5 border border-[#bcbcc7] text-[10px]">16-BIT / 44.1 KHZ MASTER</span>
+<span class="text-primary font-tech font-bold text-xs uppercase flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  Examine Artifact <span class="font-pixel text-base">▶▶</span>
+</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- Curatorial Statement Window -->
+<section class="win98-box p-1 rounded-sm mt-4">
+<div class="bg-gradient-to-r from-win-title-blue to-[#334ea9] px-2 py-1 flex items-center justify-between text-white text-xs select-none">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-cyber-yellow">history_edu</span>
+<span class="font-tech text-xs tracking-wider uppercase font-bold">
+              README.TXT — CURATORIAL_STATEMENT_NO_44.WRI
+            </span>
+</div>
+<div class="flex items-center gap-1">
+<button class="win98-btn w-5 h-5 flex items-center justify-center text-black text-xs font-bold font-mono">_</button>
+<button class="win98-btn w-5 h-5 flex items-center justify-center text-black text-xs font-bold font-mono">□</button>
+<button class="win98-btn w-5 h-5 flex items-center justify-center text-black text-xs font-bold font-mono">✕</button>
+</div>
+</div>
+<div class="p-6 md:p-8 bg-[#faf9fc] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-6 flex flex-col gap-3">
+<div class="flex items-center gap-2 font-mono-retro text-xs text-primary font-bold">
+<span class="w-2 h-2 bg-primary"></span>
+<span>CURATORIAL STATEMENT NO. 44</span>
+</div>
+<h3 class="font-display-lg text-2xl sm:text-3xl md:text-4xl text-on-surface font-bold leading-tight">
+              The ephemeral nature of digital ink and fragile hyperlinks.
+            </h3>
+<p class="font-body-md text-sm md:text-base text-on-surface-variant leading-relaxed">
+              The average lifespan of a web page is 100 days before alteration or silent erasure. Unlike stone tablets, medieval parchment, or lead typesets, our hypermedia heritage is vulnerable to server bankruptcy, domain expiration, and bit rot.
+            </p>
+<div class="pt-2">
+<a class="win98-btn inline-flex items-center gap-2 px-4 py-2 font-tech font-bold text-xs uppercase tracking-wider text-primary hover:text-black hover:bg-white active:win98-btn-pressed transition-all" href="#">
+<span>Read Full Archival Manifesto</span>
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+</a>
+</div>
+</div>
+<div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+<div class="win98-box p-3 bg-white flex flex-col gap-1">
+<div class="font-mono-retro text-[10px] text-gray-500 uppercase">Deaccession Rate</div>
+<div class="font-pixel text-4xl text-primary font-bold">38.4%</div>
+<p class="font-body-sm text-[11px] text-on-surface-variant leading-tight">
+                Links from 2013 completely inaccessible today without archive caches.
+              </p>
+</div>
+<div class="win98-box p-3 bg-white flex flex-col gap-1">
+<div class="font-mono-retro text-[10px] text-gray-500 uppercase">Protocol Loss</div>
+<div class="font-pixel text-4xl text-cyber-pink font-bold">14 Types</div>
+<p class="font-body-sm text-[11px] text-on-surface-variant leading-tight">
+                Gopher, WAIS, FIDONet &amp; Finger gateways preserved in offline emulators.
+              </p>
+</div>
+<div class="win98-box p-3 bg-white flex flex-col gap-1">
+<div class="font-mono-retro text-[10px] text-gray-500 uppercase">Volunteer Digs</div>
+<div class="font-pixel text-4xl text-green-700 font-bold">612 Nodes</div>
+<p class="font-body-sm text-[11px] text-on-surface-variant leading-tight">
+                Archeological excavations conducted across abandoned Usenet groups.
+              </p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Interactive Retro Pop-up OS Modal (Dossier Viewer) -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center p-3 md:p-6 bg-black/60 backdrop-blur-xs transition-opacity" id="specimenModal">
+<div class="relative w-full max-w-4xl max-h-[92vh] win98-box p-1 flex flex-col shadow-[8px_8px_0px_rgba(0,0,0,0.6)]">
+<!-- Retro Modal Window Header -->
+<div class="bg-gradient-to-r from-win-title-blue via-win-title-cyan to-win-title-blue px-2.5 py-1.5 flex items-center justify-between text-white select-none">
+<div class="flex items-center gap-2 truncate">
+<span class="material-symbols-outlined text-[16px] text-cyber-yellow">memory</span>
+<span class="px-1.5 py-0.2 bg-white text-black font-mono-retro text-[10px] font-bold" id="modalAccessionBadge">CAT. #000</span>
+<span class="font-tech text-xs tracking-wider uppercase font-bold truncate" id="modalCategoryBadge">SPECIMEN DOSSIER EXAMINER</span>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button class="win98-btn w-6 h-5 flex items-center justify-center text-black text-xs font-bold font-mono">_</button>
+<button class="win98-btn w-6 h-5 flex items-center justify-center text-black text-xs font-bold font-mono">□</button>
+<button class="win98-btn w-6 h-5 flex items-center justify-center text-black text-xs font-bold font-mono hover:bg-red-500 hover:text-white" id="closeModalBtn" title="Close Window (Esc)">✕</button>
+</div>
+</div>
+<!-- Retro Modal Window Body -->
+<div class="p-4 md:p-6 bg-[#f7f5f9] overflow-y-auto flex flex-col gap-6 max-h-[calc(92vh-40px)]">
+<!-- Media Visual Display Frame -->
+<div class="w-full aspect-video win98-inset bg-black overflow-hidden flex items-center justify-center relative" id="modalVisualContainer">
+<img alt="Specimen Exhibit" class="w-full h-full object-cover" id="modalImage" src=""/>
+<div class="scanlines absolute inset-0"></div>
+<div class="hidden p-6 text-center font-mono text-on-surface-variant w-full" id="modalGraphicFallback">
+<!-- Dynamic Retro graphic markup -->
+</div>
+</div>
+<!-- Specimen Editorial Metadata -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<div class="md:col-span-8 flex flex-col gap-3">
+<div class="flex items-center gap-2 font-mono-retro text-xs text-primary font-bold" id="modalDateTag">
+              CHRONOLOGY
+            </div>
+<h3 class="font-display-lg text-2xl md:text-3xl font-bold text-on-surface leading-tight" id="modalTitle">
+              Specimen Title
+            </h3>
+<div class="font-body-md text-sm text-on-surface-variant space-y-3 leading-relaxed border-t border-[#d8d4e0] pt-3" id="modalLongDescription">
+<p>Description text will populate here.</p>
+</div>
+</div>
+<!-- Curator's Note Card -->
+<div class="md:col-span-4 win98-box p-3 bg-[#e8e4ed] flex flex-col gap-3 h-fit">
+<div class="bg-[#000080] text-white px-2 py-0.5 font-tech text-xs uppercase font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">comment</span>
+<span>Curator Commentary</span>
+</div>
+<div class="win98-inset p-2.5 bg-yellow-50 text-xs italic font-body-md text-on-surface leading-normal border border-yellow-200" id="modalCuratorNote">
+              Curator thoughts on this piece.
+            </div>
+<div class="space-y-1 border-t border-black/10 pt-2">
+<div class="font-tech text-[10px] text-gray-600 uppercase font-bold">Accession Source</div>
+<div class="font-mono-retro text-[10px] text-primary break-all bg-white p-1 border border-gray-300" id="modalSource">
+                urn:lim:archive:vault
+              </div>
+</div>
+<button class="win98-btn py-1.5 px-2 text-xs font-tech font-bold uppercase tracking-wider text-on-surface hover:text-primary flex items-center justify-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>Extract Full Telemetry</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Window Status Bar -->
+<div class="bg-[#dedae3] px-3 py-1 border-t border-[#b8b3c2] flex items-center justify-between text-[11px] font-mono-retro text-gray-600">
+<span class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-cyber-green"></span>
+<span>BUFFER OK // READY</span>
+</span>
+<span>PRESS ESC TO CLOSE WINDOW</span>
+</div>
+</div>
+</div>
+<!-- Retro Desktop Footer Bar -->
+<footer class="w-full bg-[#dedae3] border-t-2 border-[#ffffff] shadow-[0_-2px_0px_#73707e_inset]">
+<div class="max-w-7xl mx-auto px-4 md:px-8 py-8">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Left: Branding & Clock -->
+<div class="md:col-span-4 flex flex-col justify-between gap-4">
+<div class="space-y-2">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 win98-box bg-white p-0.5 flex items-center justify-center">
+<img alt="The Little Internet Museum Emblem" class="h-5 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCoM3WzOWaJhDIt-dN4d9BPDDuudEJgJrkWUtxWTkGmBi2SGBRTwwkjvMy78ONBxUx0_bLlUmUTTG6ShIj18WepZgWcyVXa2jRqd2-ZFTV9fhIWgQLEVQkpSoEp7pPx95KeB4bI3_3TS1_6XjJXrxtwR2mwwkqNl9ylIn1UaImrFk6n4Zb6IQufoaG4PgbQE_hJvsQw4vSsU_92JqRogLDbCqDkJyLlUgJakxR5M99zbw"/>
+</div>
+<span class="font-display-lg text-lg font-bold text-on-surface">The Little Internet Museum</span>
+</div>
+<p class="font-body-sm text-xs text-on-surface-variant max-w-sm leading-relaxed">
+              An independent archival sanctum dedicated to the preservation of early cyber-vernacular, discarded hypermedia, and eccentric digital human artifacts.
+            </p>
+</div>
+<div class="win98-inset p-2 bg-white flex items-center justify-between text-xs">
+<span class="font-tech text-gray-500 uppercase tracking-wider text-[10px]">Observatory Clock:</span>
+<span class="font-pixel text-lg text-primary font-bold tracking-wider">UTC 14:32:08 • SYNCED</span>
+</div>
+</div>
+<!-- Middle: Archival Registers -->
+<div class="md:col-span-4 space-y-3">
+<div class="font-tech text-xs uppercase tracking-widest text-[#000078] font-bold border-b border-black/10 pb-1">
+            Archival Registers
+          </div>
+<div class="grid grid-cols-2 gap-2 text-xs font-tech font-semibold">
+<a class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" data-path="exhibitions" href="#">
+<span>📁 Exhibitions</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" data-path="archive-room" href="#">
+<span>💾 Archive Index</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" data-path="curators-notes" href="#">
+<span>📝 Curator Dispatch</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" data-path="submit-a-curiosity" href="#">
+<span>📥 Accession Intake</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" data-path="saved-artifacts" href="#">
+<span>⭐ Personal Dossier</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" data-path="colophon" href="#">
+<span>📜 The Colophon</span>
+</a>
+</div>
+<div class="pt-2 text-[11px] font-mono-retro text-on-surface-variant">
+<span class="text-black font-bold uppercase">Preservation Mandate:</span>
+            Artifacts cataloged with raw archaeology. No corporate tracking or automated algorithms.
+          </div>
+</div>
+<!-- Right: Newsletter Inscription -->
+<div class="md:col-span-4 space-y-3">
+<div class="font-tech text-xs uppercase tracking-widest text-[#000078] font-bold border-b border-black/10 pb-1">
+            The Midnight Dispatch
+          </div>
+<p class="font-body-sm text-xs text-on-surface-variant leading-relaxed">
+            A bi-weekly curatorial monograph delivering resurrected oddities straight to your inbox.
+          </p>
+<div class="flex flex-col gap-1.5">
+<div class="flex gap-1.5">
+<input class="win98-inset px-2.5 py-1.5 text-xs font-mono-retro text-on-surface placeholder:text-gray-400 flex-1 focus:outline-none focus:ring-1 focus:ring-primary" placeholder="curator@domain.org" type="email"/>
+<button class="win98-btn px-3 py-1.5 font-tech text-xs uppercase font-bold text-primary hover:bg-white active:win98-btn-pressed transition-all">
+                Inscribe
+              </button>
+</div>
+<span class="font-mono-retro text-[10px] text-gray-500">Strict anti-spam protocol. Pure archival dispatch only.</span>
+</div>
+</div>
+</div>
+<!-- Bottom OS Copyright Taskbar -->
+<div class="mt-8 pt-4 border-t border-[#c6c2cf] flex flex-col md:flex-row items-center justify-between gap-3 text-xs font-mono-retro text-gray-600">
+<div>© 1993–Present The Little Internet Museum. Open Access Cultural Repository.</div>
+<div class="flex gap-3 text-[11px] font-tech font-bold uppercase tracking-wider">
+<a class="hover:text-primary transition-colors" data-path="colophon" href="#">Colophon</a>
+<span>•</span>
+<a class="hover:text-primary transition-colors" data-path="archive-room" href="#">Deaccession Policy</a>
+<span>•</span>
+<a class="hover:text-primary transition-colors" data-path="submit-a-curiosity" href="#">Donations</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Interactive Logic Script -->
+<script>
+    // Specimen Archive Database (Retained exactly as original content)
+    const specimenData = {
+      'spec-01': {
+        accession: 'ARC-094',
+        category: 'Internet / Pioneers',
+        date: 'August 2005 &bull; Wiltshire, UK',
+        title: 'The Million Dollar Homepage & The Grid of Forgotten Pixels',
+        img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAHgp-AlZ51lqDU5KXU7Tlo_ZjA7Qb7UH4XaE2OoiwrT2CG-VCvVPNtyLvxNA5lJik-OrLYW_A2ND-5aQpjwL1vw2uHQURlkv81FoRFK6Z5V4CsbxMmcsM4gypUyMzR0whoK04x1LPKbLX6naZjxlvGTIoOfBnaE1bCAYHS1HLi-GNrY33d2p6QcN32U7reg-FQ9EdxRWglzCaAiolYLSujF_hG1-3kO0CRHLXcg9I6',
+        desc: '<p>Conceived in 2005 by Alex Tew to fund a university business degree, this single 1,000 &times; 1,000 pixel web canvas became an icon of internet folk monetization. Every 10&times;10 pixel block was sold for $100 with an outbound hyperlink and hover caption.</p><p class="mt-2">Today, a web-archeological scrape reveals that more than 221,000 pixels link to defunct hostnames, parked domain brokerage pages, or 404 HTTP responses. It remains a frozen geologic layer of mid-2000s consumer cyberspace.</p>',
+        curatorNote: 'The Million Dollar Homepage stands as the Pompeii of hypermedia advertising—preserved in whole form, while every external lifeline slowly decays.',
+        source: 'http://milliondollarhomepage.com (Offline Mirror #04)'
+      },
+      'spec-02': {
+        accession: 'PHY-118',
+        category: 'Science & Infrastructure',
+        date: '1858 &ndash; Present &bull; Global Abyssal Basins',
+        title: 'The Undersea Cable Cartography of the Atlantic Abyss',
+        img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC7zqajLwwQXWuscXRN4hIvB1WHtoKvpIZhi-q34K4VGKQA9Y8vMQHogs-KPPeylBfUlvw6WwX7emjMOBMb1lIUBEJrSXSNbXUv0R1CC-cqRuo9BgTCKy7bR4KofbIppxC9sg3hHt5NjUp_teDT_rCibq4AYh_O1JV39oO_SW-8hDyVilyw5v-5296wsHxi-wOIav3an962-Il80JuIqkqMp9hFhg3xXxJtOkKAqHgO',
+        desc: '<p>While the popular myth suggests that global internet communications travel via cloud satellites, the physical reality is deeply anchored in mud and saltwater. Over 99% of international data transits through roughly 550 active subsea cable systems.</p><p class="mt-2">Protected only by thin steel wire armor and polyurethane sheathing, these fiber ribbons withstand tectonic trench earthquakes, anchor drag from cargo vessels, and deep-sea shark curiosity at depths surpassing 8,000 meters.</p>',
+        curatorNote: 'The fragility of human global thought resting inside strands of glass barely thicker than a garden hose is the greatest technological poetry of our era.',
+        source: 'Subsea Cable Telecommunications Registry / ITU-R'
+      },
+      'spec-03': {
+        accession: 'MAP-003',
+        category: 'Culture & Cartography',
+        date: '1998 &ndash; 2003 &bull; Usenet Exploration Era',
+        title: 'Celestial Maps of Cyberspace: Orion\'s Grid',
+        img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC5sXSajkr8umlBPPE-I515HQyl--4dVLrsLq1xP5NCyE750nNCeSZOGUbKQZ8zgGk20froZGvyYRZx3T1NrSN62EHJ38OY9cMG06THiG7ASWSkcuO1XANb-rp_N-jgDgP5P9jk3W6Uj0wAFmMazqTAuAsaBIQa6CTQE2ACyzV4cGC8dOuOIXUMt7buywfEuEJVSbi7FseASs164kOj2IukZPeit66kEmDpmmzLu3Vx',
+        desc: '<p>Before standard search engines and algorithmic feeds homogenized web discovery, early computer scientists utilized astronomical cosmographies to plot the expansion of the net. Packet routing hops and autonomous system numbers (ASNs) were mapped with astrolabe geometry.</p><p class="mt-2">Servers were assigned magnitude rankings identical to stellar brightness, and newsgroups were clustered like star nurseries across galactic coordinate planes.</p>',
+        curatorNote: 'A testament to humanity’s instinct to look at abstract mathematical networks and immediately see the night sky of ancient seafarers.',
+        source: 'Atlas Cosmos-Net: Cybercartography Vault No. 8'
+      },
+      'spec-04': {
+        accession: 'GIF-256',
+        category: 'Design & Folk Web',
+        date: '1994 &ndash; 1999 &bull; GeoCities & Angelfire',
+        title: 'The GeoCities "Under Construction" GIF Sanctuary',
+        img: '',
+        isGraphic: true,
+        graphicHtml: '<div class="p-8 text-center bg-[#100d14]"><div class="text-amber-400 font-pixel text-3xl font-bold mb-2">🚧 UNDER CONSTRUCTION 🚧</div><p class="font-mono-retro text-xs text-cyber-yellow max-w-md mx-auto">Archived 7,420 spinning animated GIFs of workers, shovels, flashing hazard stripes, and jackhammers from deleted personal homepages.</p></div>',
+        desc: '<p>During the web’s golden vernacular era, personal webmasters felt an acute obligation to apologize for incomplete web pages. Rather than waiting for a site to be finished, millions launched their homepages in a state of perpetual genesis.</p><p class="mt-2">The animated "Under Construction" graphic was the undisputed visual icon of this ethic—a proud declaration that this tiny personal room in cyberspace was alive and changing.</p>',
+        curatorNote: 'The modern web pretends to be finished and corporate. The 90s web was an open construction site where everyone had a hard hat.',
+        source: 'One Terabyte of Kilobyte Age Archive (Olia Lialina / Dragan Espenschied)'
+      },
+      'spec-05': {
+        accession: 'CAM-009',
+        category: 'Internet & Telemetry',
+        date: 'March 1997 &ndash; Ongoing &bull; Queen Maud Land',
+        title: 'The Loneliest Webcam in Antarctica (Tropos-9)',
+        img: '',
+        isGraphic: true,
+        graphicHtml: '<div class="p-8 text-center bg-[#070b16] text-cyan-300"><div class="font-pixel text-3xl font-bold mb-1 text-white">STATION TROPOS-9 // LAT -72.0114</div><div class="font-mono-retro text-xs text-cyber-green mb-2">CONTINUOUS FEED ACTIVE SINCE 1997</div><p class="font-mono-retro text-xs text-slate-300">Continuous feed since 1997. Ambient thermal sensors and blizzard audio telemetry stream.</p></div>',
+        desc: '<p>Stationed outside a remote weather research shack in Queen Maud Land, the Tropos-9 webcam uploads a single low-resolution frame over a low-bandwidth Iridium satellite uplink every forty minutes.</p><p class="mt-2">For over two decades, an international community of fourteen regular observers has gathered on an archaic IRC channel to verify that the camera is still broadcasting through polar blizzards and six months of polar night.</p>',
+        curatorNote: 'A sanctuary of ambient solitude. The antithesis of high-velocity social algorithmic feeds.',
+        source: 'Antarctic Meteorological Protocol / NOAA Cache'
+      },
+      'spec-06': {
+        accession: 'SND-056',
+        category: 'Design & Acoustic Heritage',
+        date: 'Circa 1996 &bull; ITU V.90 Standard',
+        title: 'Dial-Up Audio Spectrograms as Micro-Architecture',
+        img: '',
+        isGraphic: true,
+        graphicHtml: '<div class="p-8 text-center bg-[#100d20]"><div class="font-pixel text-cyber-pink text-3xl font-bold mb-2">56K ACOUSTIC MATRIX // 1,800 HZ</div><p class="font-mono-retro text-xs text-cyan-200">V.34 & V.90 negotiation tones translated into frequency spectrogram architectures.</p></div>',
+        desc: '<p>The harsh, alien cadence of a dial-up modem was not random machine noise. It was a compressed, highly structured negotiation between two computers speaking across an analog voice telephone circuit.</p><p class="mt-2">Every phase of the 14-second symphony had a specific engineering purpose: line probing, echo cancellation discovery, carrier identification, and dual-tone modulation shaping.</p>',
+        curatorNote: 'The only sound in human history that meant: "You are leaving the physical room and entering the collective consciousness of earth."',
+        source: 'Acoustic Cybernetics & Telegraphy Registry'
+      }
+    };
+
+    // Category Filter Buttons Interactivity
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const specimenCards = document.querySelectorAll('.specimen-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        
+        filterBtns.forEach(b => {
+          b.classList.remove('win98-btn-pressed', 'text-primary');
+          b.classList.add('text-on-surface');
+          const badge = b.querySelector('span:last-child');
+          if (badge) {
+            badge.classList.remove('bg-primary', 'text-white');
+            badge.classList.add('bg-gray-300', 'text-black');
+          }
+        });
+        
+        btn.classList.add('win98-btn-pressed', 'text-primary');
+        btn.classList.remove('text-on-surface');
+        const activeBadge = btn.querySelector('span:last-child');
+        if (activeBadge) {
+          activeBadge.classList.add('bg-primary', 'text-white');
+          activeBadge.classList.remove('bg-gray-300', 'text-black');
+        }
+
+        specimenCards.forEach(card => {
+          const cardCat = card.getAttribute('data-category');
+          if (filter === 'all' || cardCat === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Bookmark Toggle Functionality
+    function toggleBookmark(btn) {
+      const icon = btn.querySelector('.material-symbols-outlined');
+      const counterEl = document.getElementById('pinnedArtifactsCounter');
+      const navCounterEl = document.getElementById('navPinnedCounter');
+      let currentVal = parseInt(counterEl.innerText, 10) || 12;
+
+      if (icon.innerText === 'star_border') {
+        icon.innerText = 'star';
+        icon.style.fontVariationSettings = "'FILL' 1";
+        btn.classList.add('win98-btn-pressed', 'bg-yellow-200');
+        const nextVal = currentVal + 1;
+        counterEl.innerText = nextVal;
+        if (navCounterEl) navCounterEl.innerText = nextVal;
+      } else {
+        icon.innerText = 'star_border';
+        icon.style.fontVariationSettings = "'FILL' 0";
+        btn.classList.remove('win98-btn-pressed', 'bg-yellow-200');
+        const nextVal = Math.max(0, currentVal - 1);
+        counterEl.innerText = nextVal;
+        if (navCounterEl) navCounterEl.innerText = nextVal;
+      }
+    }
+
+    // Modal Inspection Logic
+    const modal = document.getElementById('specimenModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const modalAccessionBadge = document.getElementById('modalAccessionBadge');
+    const modalCategoryBadge = document.getElementById('modalCategoryBadge');
+    const modalDateTag = document.getElementById('modalDateTag');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalImage = document.getElementById('modalImage');
+    const modalGraphicFallback = document.getElementById('modalGraphicFallback');
+    const modalLongDesc = document.getElementById('modalLongDescription');
+    const modalCuratorNote = document.getElementById('modalCuratorNote');
+    const modalSource = document.getElementById('modalSource');
+
+    specimenCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const id = card.getAttribute('data-specimen-id');
+        const data = specimenData[id];
+        if (!data) return;
+
+        modalAccessionBadge.innerText = data.accession;
+        modalCategoryBadge.innerText = data.category;
+        modalDateTag.innerHTML = data.date;
+        modalTitle.innerText = data.title;
+        modalLongDesc.innerHTML = data.desc;
+        modalCuratorNote.innerText = data.curatorNote;
+        modalSource.innerText = data.source;
+
+        if (data.isGraphic) {
+          modalImage.classList.add('hidden');
+          modalGraphicFallback.classList.remove('hidden');
+          modalGraphicFallback.innerHTML = data.graphicHtml;
+        } else {
+          modalImage.classList.remove('hidden');
+          modalGraphicFallback.classList.add('hidden');
+          modalImage.src = data.img;
+          modalImage.alt = data.title;
+        }
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+  </script>
+</body></html>

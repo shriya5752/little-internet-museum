@@ -1,0 +1,10 @@
+publishing/
+stitch-reference/
+docs/
+tests/
+.github/
+.git/
+.next/
+node_modules/
+*.tsbuildinfo
+.env*
