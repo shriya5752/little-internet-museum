@@ -1,54 +1,39 @@
 # The Little Internet Museum
 
-A Windows 98-inspired collection of 15 real websites, with search, themed rooms, saved artifacts, draggable exhibit dialogs, and discovery trails.
+**The internet is still pretty amazing. Sometimes we just need to click somewhere new.**
 
-Live website: [little-internet-museum.vercel.app](https://little-internet-museum.vercel.app).
+A little collection of useful, weird, beautiful websites, wrapped in a Windows 98-inspired desktop.
 
-Deployed on Vercel from this GitHub repository. The original Stitch references are preserved in `stitch-reference/`. Saved items and notebook drafts are local to each visitor's browser.
+**[Come have a look](https://little-internet-museum.vercel.app)**
 
-Built with Next.js App Router, React, TypeScript, and Tailwind CSS.
+![The Little Internet Museum homepage](docs/images/museum-preview.jpg)
 
-Source repository: [shriya5752/little-internet-museum](https://github.com/shriya5752/little-internet-museum) (private). See [deployment details](docs/vercel-deployment.md) for the GitHub-to-Vercel workflow.
+## Why I made this
 
-## Getting Started
+I went down a rabbit hole looking for cool websites. One link led to another, and I kept finding things I wanted to show someone.
 
-First, run the development server:
+A globe you can listen to. Somebody else's window view. A whole tree of life you can zoom into. Little things that make you stop and think, *wait, someone built this?*
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+It's easy for the internet to feel like the same few apps and feeds. But there are still people out there making strange experiments, thoughtful tools, and beautiful little corners of the web. We just don't always come across them.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+So I made a place to keep some of my favorites and share them. Fifteen websites, each with a reason to visit and a small thing to try. Hopefully, one of them sends you down a rabbit hole of your own.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Also, vibe coding is pretty cool
 
-Museum fonts and website preview images are stored locally in `public/`.
+Part of the fun was getting to build this through vibe coding: describing an idea, trying it out, seeing what felt right, and working through the bits that broke.
 
-## Learn More
+There is something exciting about taking a thought like *a little internet museum that feels like an old computer* and turning it into something people can actually open and use. AI helped me build it; picking the websites, shaping the experience, and deciding what belonged were all part of making it mine.
 
-To learn more about Next.js, take a look at the following resources:
+It made me want to build more things. And it reminded me why the web is so good: someone can make a small, personal thing, put it online, and give a stranger a good afternoon.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Have a wander
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Explore **15 real websites**, with screenshots and links to the originals.
+- Browse themed rooms or search for something that catches your eye.
+- Open an exhibit and drag its window around the desktop.
+- Try **RABBIT_HOLE.EXE** and follow a trail of related discoveries.
+- Save favorites in your browser to come back to later.
 
-## Checks
+Built with Next.js, React, TypeScript, Tailwind CSS, and a soft spot for old computer interfaces.
 
-```bash
-npm test
-npm run lint
-npm run build
-```
-
-## Hosting
-
-The public site is hosted on Vercel. Push changes to `main` to trigger a new production deployment. After a successful deployment, updates appear at the same live URL. Saving files locally does not publish them.
-
-GitHub Actions runs the catalog tests, lint, and production build for pushes to `main` and pull requests. Vercel builds the original Next.js project from the repository root; the separate `publishing/` copy is not used for Vercel deployments.
+*Hope you find something you didn't know you were looking for.*
